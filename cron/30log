@@ -1,0 +1,7 @@
+#!/bin/sh
+
+cd /org/planet.debian.org/log
+
+rm -f planet.log.0
+mv -f planet.log planet.log.0
+mv new-planet.log planet.log

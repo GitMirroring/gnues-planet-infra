@@ -1,0 +1,5 @@
+#!/bin/sh
+
+cd /org/planet.debian.org
+
+./planet/planet.py config/config.ini > log/new-planet.log 2>&1
