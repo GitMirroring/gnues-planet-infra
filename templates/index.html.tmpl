@@ -1,0 +1,134 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html>
+
+<head>
+<title><TMPL_VAR name></title>
+<meta name="generator" content="<TMPL_VAR generator ESCAPE="HTML">">
+<link rel="stylesheet" media="screen" type="text/css" href="boxless.css">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+
+<body>
+<TMPL_LOOP Items>
+<TMPL_IF new_channel>
+<TMPL_UNLESS __FIRST__>
+</div>
+
+</TMPL_UNLESS>
+</TMPL_IF>
+<TMPL_IF new_date>
+
+
+<h1><TMPL_VAR new_date></h1>
+</TMPL_IF>
+<TMPL_IF new_channel>
+
+<div class="channel">
+<TMPL_IF channel_face>
+<a href="<TMPL_VAR channel_link ESCAPE="HTML">"><img class="face" src="heads/<TMPL_VAR channel_face ESCAPE="HTML">" width="<TMPL_VAR channel_facewidth ESCAPE="HTML">" height="<TMPL_VAR channel_faceheight ESCAPE="HTML">" alt=""></a>
+</TMPL_IF>
+<h2><a href="<TMPL_VAR channel_link ESCAPE="HTML">" title="<TMPL_VAR channel_title ESCAPE="HTML">"><TMPL_VAR channel_name></a></h2>
+</TMPL_IF>
+
+<div class="entry">
+<TMPL_IF title>
+<h3><a href="<TMPL_VAR link ESCAPE="HTML">"><TMPL_VAR title></a></h3>
+</TMPL_IF>
+<div class="content">
+<TMPL_VAR content>
+</div>
+<p class="date">
+<a href="<TMPL_VAR link>"><TMPL_VAR date></a>
+<TMPL_IF author>
+
+by <TMPL_VAR author>
+</TMPL_IF>
+<TMPL_IF category>
+
+under <TMPL_VAR category>
+</TMPL_IF>
+<TMPL_IF comments>
+
+(<a href="<TMPL_VAR comments ESCAPE="HTML">">Comments</a>)
+</TMPL_IF>
+</p>
+</div>
+</TMPL_LOOP>
+</div>
+
+
+<div id="sidebar">
+<h1><TMPL_VAR name></h1>
+<div id="logo"><img src="debian.png" width="101" height="124" alt=""></div>
+
+<p>
+A complete feed is available in any of your favourite syndication formats
+linked by the buttons below.
+</p>
+
+<p>
+<a href="rss10.xml"><img class="button" src="rss10.png" width="80" height="15" alt="[RSS 1.0 Feed]"></a>
+<a href="rss20.xml"><img class="button" src="rss20.png" width="80" height="15" alt="[RSS 2.0 Feed]"></a>
+<a href="foafroll.xml"><img class="button" src="foaf.png" width="80" height="15" alt="[FOAF Subscriptions]"></a>
+<a href="opml.xml"><img class="button" src="opml.png" width="80" height="15" alt="[OPML Subscriptions]"></a>
+<a href="http://www.catb.org/hacker-emblem/"><img class="button" src="hacker.png" width="80" height="15" alt="[Hacker]"></a>
+<a href="http://www.planetplanet.org/"><img class="button" src="planet.png" width="80" height="15" alt="[Planet]"></a>
+</p>
+
+<p>
+Last updated: <TMPL_VAR date>.<br>
+All times are UTC.
+</p>
+
+<h2>Subscriptions</h2>
+<ul>
+<TMPL_LOOP Channels>
+<li><a href="<TMPL_VAR link ESCAPE="HTML">" title="<TMPL_VAR title ESCAPE="HTML">"><TMPL_VAR name></a> <a href="<TMPL_VAR url ESCAPE="HTML">">(feed)</a></li>
+</TMPL_LOOP>
+</ul>
+
+<h2>Planetarium</h2>
+<ul>
+<li><a href="http://planet.adiumx.com/">Adium</a></li>
+<li><a href="http://advogato.org/recentlog.html?thresh=4">Advogato</a></li>
+<li><a href="http://www.planetapache.org/">Apache</a></li>
+<li><a href="http://planet.arslinux.com/">Ars Linux</a></li>
+<li><a href="http://www.beclan.org/aggregator/">BeClan</a></li>
+<li><a href="http://classpath.wildebeest.org/planet/">Classpath</a></li>
+<li><a href="http://fedora.linux.duke.edu/fedorapeople/">Fedora</a></li>
+<li><a href="http://planet.freedesktop.org/">freedesktop.org</a></li>
+<li><a href="http://fossplanet.osdir.com/">FOSS</a></li>
+<li><a href="http://planet.gnome.org/">GNOME</a></li>
+<li><a href="http://gnome.or.kr/pgk/">GNOME Korea</a></li>
+<li><a href="http://planeta.hispalinux.es/">HispaLinux</a></li>
+<li><a href="http://www.planet-im.com/">IM</a></li>
+<li><a href="http://planet.jabber.org/">Jabber</a></li>
+<li><a href="http://planetjava.org/">Java</a></li>
+<li><a href="http://www.kdedevelopers.org/blog">KDE</a></li>
+<li><a href="http://planetkde.org/">Planet KDE</a></li>
+<li><a href="http://kerneltrap.org/hackers/linux">Linux @ KernelTrap</a></li>
+<li><a href="http://live.linuxchix.org/">LinuxChix</a></li>
+<li><a href="http://xach.com/planet-lisp/">Lisp</a></li>
+<li><a href="http://www.go-mono.com/monologue/">Mono</a></li>
+<li><a href="http://planet.mozilla.org/">Mozilla</a></li>
+<li><a href="http://planet.mozillazine.org/">mozillaZine</a></li>
+<li><a href="http://myoss.bytebot.net/">MYOSS</a></li>
+<li><a href="http://www.planetnovell.org/">Novell</a></li>
+<li><a href="http://ooo.ximian.com/planet/">OpenOffice.org</a></li>
+<li><a href="http://planet.perl.org/">Perl</a></li>
+<li><a href="http://www.planet-php.net/">PHP</a></li>
+<li><a href="http://www.planetpyblosxom.org/">PyBlosxom</a></li>
+<li><a href="http://www.mechanicalcat.net/pyblagg.html">Python</a></li>
+<li><a href="http://www.planetpython.org/">Python (Planet)</a></li>
+<li><a href="http://planet.rdfhack.com/">RDF</a></li>
+<li><a href="http://planet.slug.org.au/">SLUG</a></li>
+<li><a href="http://planetsun.org/">Sun</a></li>
+<li><a href="http://www.planetsuse.org/">SuSE</a></li>
+<li><a href="http://planet.twistedmatrix.com/">Twisted</a></li>
+<li><a href="http://xfce.org/blog/">XFCE</a></li>
+</ul>
+</div>
+</body>
+
+</html>
