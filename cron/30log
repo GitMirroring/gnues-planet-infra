@@ -2,6 +2,8 @@
 
 cd /org/planet.debian.org/log
 
-rm -f planet.log.0
-mv -f planet.log planet.log.0
-mv new-planet.log planet.log
+if [ -f new-planet.log ]; then
+	rm -f planet.log.0
+	[ -f planet.log ] && mv planet.log planet.log.0
+	mv new-planet.log planet.log
+fi
