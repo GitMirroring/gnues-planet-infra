@@ -1,0 +1,4 @@
+#!/bin/sh
+
+cd /org/planet.debian.org/log
+rm -f LOCK
