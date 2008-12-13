@@ -2,4 +2,4 @@
 
 cd /org/planet.debian.org
 
-./planet/planet.py config/config.ini > log/planet.log 2>&1
+./planet/planet.py config/config.ini >> log/planet.log 2>&1
