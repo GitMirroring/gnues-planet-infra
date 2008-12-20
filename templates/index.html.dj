@@ -89,7 +89,7 @@
 	  </p>
 
 	  <p>
-		{{ Config.lastupdatetext }} {{ date }}<br>{{ Config.utctext }}<br>
+		{{ Config.lastupdatetext }} {{ date|date:"d M Y H:i" }}<br>{{ Config.utctext }}<br>
 		{{ Config.contacttext }} <a href="mailto:{{ owner_email }}">{{ owner_name }}</a>
 	  </p>
 
