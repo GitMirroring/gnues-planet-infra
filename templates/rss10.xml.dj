@@ -20,7 +20,7 @@
 
 {% for item in Items %}
 <item rdf:about="{{ item.id }}">
-	<title>{{ item.channel_name }}>{% if item.title %}: {{ item.title_plain }}{% endif %}</title>
+	<title>{{ item.channel_name }}{% if item.title %}: {{ item.title_plain }}{% endif %}</title>
 	<link>{{ item.link }}</link>
     {% if item.content %} <content:encoded>{{ item.content }}</content:encoded> {% endif %}
 	<dc:date>{{ item.date_iso }}</dc:date>
