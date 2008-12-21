@@ -93,6 +93,11 @@
 		{{ Config.contacttext }} <a href="mailto:{{ owner_email }}">{{ owner_name }}</a>
 	  </p>
 
+	  <h2>{{ Config.otherplanettext }}</h2>
+	  <ul>
+		{% include "planets.html" %}
+	  </ul>
+
 	  <div id="unhide-all" style="display:none;">
 		<h2>{{ Config.hiddenfeedstext }}</h2>
 		<p>{{ Config.hiddenfeedstext2 }} <a href="#" onClick="excludeNone(); return false">{{ Config.showalltext }}</a></p>
