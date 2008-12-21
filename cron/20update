@@ -2,4 +2,12 @@
 
 cd /org/planet.debian.org
 
+# Regular Planet
 ./planet/planet.py config/config.ini >> log/planet.log 2>&1
+
+# Now the language ones
+for lang in $(ls -1 languages/); do
+	./planet/planet.py config/config.ini.${lang} >> log/planet.log.${lang} 2>&1
+	savelog -c 14 -t -p -j log/planet.log.${lang}
+done
+
