@@ -42,6 +42,7 @@
 	  -->
 	</script>
    </h2>
+ {% endifchanged %}
    <div id="{{ item.link }}" class="{{ item.link }}">
 	 <div class="entry">
 	   <h3>
@@ -59,7 +60,6 @@
 	   </p>
      </div>
    </div>
- {% endifchanged %}
  </div>
 {% endfor %}
 
