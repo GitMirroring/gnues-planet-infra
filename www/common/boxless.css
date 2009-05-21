@@ -203,9 +203,8 @@ a:hover {
 	color: blue !important;
 }
 
-/* Suggested by Daniel Silverstone */
-span.ljuser img {
-	border: 0px;
+img {
+	border: none;
 }
 
 /* Suggested by martin f. krafft */
