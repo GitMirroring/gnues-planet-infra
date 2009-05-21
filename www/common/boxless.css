@@ -229,3 +229,7 @@ img[align=left] {
 img[align=right] {
 	margin-left: 1em;
 }
+
+.bordered {
+	border: 1px solid #000;
+}
