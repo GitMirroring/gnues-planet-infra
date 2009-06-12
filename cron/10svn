@@ -1,7 +1,7 @@
 #!/bin/sh
 
 cd /org/planet.debian.org/config
-svn update -q
+timeout 120 svn update -q
 
 cd /org/planet.debian.org/www/heads
-svn update -q
+timeout 120 svn update -q
