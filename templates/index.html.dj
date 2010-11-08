@@ -90,7 +90,8 @@
 
 	  <p>
 		{{ Config.lastupdatetext }} {{ date|date:"d M Y H:i" }}<br>{{ Config.utctext }}<br>
-		{{ Config.contacttext }} <a href="mailto:{{ owner_email }}">{{ owner_name }}</a>
+		{{ Config.contacttext }} <a href="mailto:{{ owner_email }}">{{ owner_name }}</a><br>
+		{{ Config.wikitext }} <a href="{{ wiki_url }}">{{ wikiname }}</a>
 	  </p>
 
 	  <h2>{{ Config.otherplanettext }}</h2>
