@@ -38,8 +38,8 @@
      <li><a href="http://www.debian.org/devel/">Development</a></li>
     </ul>
    </div><!-- end navbar -->
-  </div><!-- end header -->
   <p id="breadcrumbs"><a href="http://planet.debian.org/">Planet Debian</a></p>
+  </div><!-- end header -->
    <div id="content">
 
     {% for item in Items %}
