@@ -31,11 +31,10 @@
    <div id="navbar">
     <p class="hidecss"><a href="#inner">Skip Quicknav</a></p>
     <ul>
-	<li><a href="http://www.debian.org/intro/about">About Debian</a></li>
+     <li><a href="http://www.debian.org/intro/about">About Debian</a></li>
      <li><a href="http://www.debian.org/distrib/">Getting Debian</a></li>
-     <li><a href="http://www.debian.org/doc/">Documentation</a></li>
      <li><a href="http://www.debian.org/support">Support</a></li>
-     <li><a href="http://www.debian.org/devel/">Development</a></li>
+     <li><a href="http://www.debian.org/devel/">Developers'&nbsp;Corner</a></li>
     </ul>
    </div><!-- end navbar -->
   <p id="breadcrumbs"><a href="http://planet.debian.org/">Planet Debian</a></p>
