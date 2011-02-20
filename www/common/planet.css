@@ -35,7 +35,8 @@ img.face {
 }
 h2.planet-title {
 	font-family:monospace;
-	text-transform: uppercase;
+//	text-transform: uppercase;
+        font-variant: small-caps;
 	letter-spacing: 0.2em;
 	background-color: #c70036;
 	color: white;
