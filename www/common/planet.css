@@ -114,3 +114,14 @@ table > td:fist-child {
 #outer {
 	margin-left: 10px;
 }
+
+/* Make pre's wrap to the window */
+pre { white-space: normal ! important; }
+pre { white-space: -moz-pre-wrap ! important; }
+pre { white-space: pre-wrap ! important; }
+code { white-space: normal ! important; }
+code { white-space: -moz-pre-wrap ! important; }
+code { white-space: pre-wrap ! important; }
+tt { white-space: normal ! important; }
+tt { white-space: -moz-pre-wrap ! important; }
+tt { white-space: pre-wrap ! important; }
