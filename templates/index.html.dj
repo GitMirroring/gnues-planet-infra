@@ -86,7 +86,7 @@
    <div id="sidebar">
     {% if Config.search %}
      <h1>{{ Config.searchtext }}</h1>
-     <form method="GET" action="/cgi-bin/search.cgi">
+     <form method="GET" action="http://planet-search.debian.org/cgi-bin/search.cgi">
       <input type="text" name="terms" value="">
      </form>
     <hr />
