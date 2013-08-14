@@ -1,6 +1,6 @@
 #!/bin/sh
 
-cd /org/planet.debian.org/log
+cd /srg/planet.debian.org/log
 
 echo -n "Ending planet update at " >> planet.log
 date -u >> planet.log

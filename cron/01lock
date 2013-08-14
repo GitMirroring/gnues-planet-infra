@@ -1,6 +1,6 @@
 #!/bin/sh
 
-cd /org/planet.debian.org/log
+cd /srv/planet.debian.org/log
 touch LOCK
 echo -n "Starting planet update at " >> planet.log
 date -u >> planet.log
