@@ -4,7 +4,7 @@
 <channel>
 	<title>{{ name }}</title>
 	<link>{{ link }}</link>
-	<language>en</language>
+	<language>{{ Config.language }}</language>
 	<description>{{ name }} - {{ link }}</description>
 
 {% for item in Items %}
