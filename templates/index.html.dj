@@ -52,7 +52,7 @@
      <a href="{{ item.channel_link }}">
       <img class="face" src="heads/{{ item.channel_face }}"
             width="{{ item.channel_facewidth }}" height="{{ item.channel_faceheight }}"
-            alt="hackergotchi for {{ item.channel_author|safe }}" />
+            alt="hackergotchi for {% firstof item.channel_name item.channel_author_name item.channel_author %}" />
      </a>
       {% endif %}
      <h2 class="planet-title">
