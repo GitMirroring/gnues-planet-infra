@@ -24,7 +24,7 @@
   <div id="header">
    <div id="upperheader">
     <div id="logo">
-		<a href="http://www.debian.org/" title="Debian Home"><img src="common/Pics/openlogo-50.png" alt="Debian" width="50" height="61" /></a> 
+		<a href="http://www.debian.org/" title="Debian Home"><img src="common/Pics/openlogo-50_blackribbon.png" alt="Debian" width="50" height="61" /></a> 
     </div><!-- end logo -->
     <p class="section"><a href="/">planet</a></p>
    </div><!-- end upperheader -->
