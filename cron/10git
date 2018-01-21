@@ -2,7 +2,7 @@
 
 BASE=/srv/planet.debian.org
 
-cd ${BASE}
+cd ${BASE}/git
 
 # Update em all, and to hell with local changes, only git counts.
 for dir in *; do
