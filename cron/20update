@@ -1,14 +1,15 @@
 #!/bin/sh
 
-cd /srv/planet.debian.org
+BASE=/srv/planet.debian.org
+cd $BASE
 
 export SSL_CERT_DIR=/etc/ssl/ca-global
 
 # Regular Planet
-./code/venus/planet.py config/alioth/config.ini >> log/planet.log 2>&1
+./code/venus/planet.py git/config/config/config.ini >> log/planet.log 2>&1
 
 # Now the language ones
 for lang in $(ls -1 config/languages/); do
-	./code/venus/planet.py config/alioth/config.ini.${lang} >> log/planet.log.${lang} 2>&1
+	./code/venus/planet.py git/config/config/config.ini.${lang} >> log/planet.log.${lang} 2>&1
 	savelog -c 14 -t -p -j log/planet.log.${lang}
 done

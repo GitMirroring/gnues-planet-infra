@@ -1,9 +1,0 @@
-#!/bin/sh
-
-cd /srv/planet.debian.org/config/alioth
-timeout -k 120 120 svn cleanup
-timeout -k 120 120 svn update -q
-
-cd /srv/planet.debian.org/www/heads
-timeout -k 120 120 svn cleanup
-timeout -k 120 120 svn update -q
