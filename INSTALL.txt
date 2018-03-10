@@ -1,0 +1,27 @@
+planet-venus_0~git9de2109-4_all.deb from Debian Sid
+dependencies:
+  apt-get install -f
+  apt install python-django
+  apt install bzip2  # for 'savelog'
+Patch from https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=824347
+Base templates + 'remove-trackers-and-ads.plugin' filter from https://salsa.debian.org/planet-team/debian
+
+mkdir git/
+cd git/
+#git clone https://salsa.debian.org/planet-team/config config
+#git clone https://salsa.debian.org/planet-team/debian debian
+git clone https://gitlab.com/gnuchapters/planet-config config
+git clone https://gitlab.com/gnuchapters/planet-infra debian
+ln -s git/config
+mkdir config/languages/
+mkdir -p code/venus/
+ln -s /usr/bin/planet code/venus/planet.py
+ln -s ../git/debian/filters code/filters
+mkdir log/
+ln -s git/debian/www
+ln -s ../../config/config www/config
+ln -s ../../debian www/infra
+ln -s $(pwd) /srv/planet.debian.org
+
+Cron this:
+run-parts git/debian/cron >/dev/null

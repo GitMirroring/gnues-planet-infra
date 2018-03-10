@@ -2,126 +2,147 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="{{ Config.language }}">
- <head>
-  <title>{{ name }}</title>
-  <meta http-equiv="content-type" content="text/html; charset=utf-8" />
-  <meta name="generator" content="{{ generator }}" />
-  <link rel="stylesheet" href="common/planet.css" type="text/css" />
-  <link rel="icon" type="image/x-icon" href="common/favicon.ico" />
-  <link href="rss10.xml" rel="alternate" type="application/rss+xml"  title="RSS 1.0 Feed" />
-  <link href="rss20.xml" rel="alternate" type="application/rss+xml"  title="RSS 2.0 Feed" />
-  <link href="atom.xml"  rel="alternate" type="application/atom+xml" title="Atom Feed" />
+  <head>
+    <title>{{ name }}</title>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta name="generator" content="{{ generator }}" />
+    <link rel="shortcut icon" href="static/planetgnu.ico"/>
+    <link rel="stylesheet" href="static/planet.css" type="text/css" />
+    <link rel="alternate" href="https://planet.gnu.org/atom.xml" title="" type="application/atom+xml">
+    <!--
+    <link href="rss10.xml" rel="alternate" type="application/rss+xml"  title="RSS 1.0 Feed" />
+    <link href="rss20.xml" rel="alternate" type="application/rss+xml"  title="RSS 2.0 Feed" />
+    <link href="atom.xml"  rel="alternate" type="application/atom+xml" title="Atom Feed" />
+    -->
+  </head>
 
-  <script type="text/javascript" src="common/hide.js"></script>
-  <script type="text/javascript">
-  <!--
-	 window.onload=hideHosts;
-	-->
-  </script>
- </head>
+  <body>
+    <h1>{{ name }}</h1>
+    <p class="header">Aggregation of development blogs from the GNU Project</p>
 
- <body>
-  <div id="header">
-   <div id="upperheader">
-    <div id="logo">
-		<a href="https://www.debian.org/" title="Debian Home"><img src="common/Pics/openlogo-50.png" alt="Debian" width="50" height="61" /></a> 
-    </div><!-- end logo -->
-    <p class="section"><a href="/">planet</a></p>
-   </div><!-- end upperheader -->
-   <div id="navbar">
-    <p class="hidecss"><a href="#inner">Skip Quicknav</a></p>
-    <ul>
-     <li><a href="https://www.debian.org/intro/about">About Debian</a></li>
-     <li><a href="https://www.debian.org/distrib/">Getting Debian</a></li>
-     <li><a href="https://www.debian.org/support">Support</a></li>
-     <li><a href="https://www.debian.org/devel/">Developers'&nbsp;Corner</a></li>
-    </ul>
-   </div><!-- end navbar -->
-  <p id="breadcrumbs"><a href="https://planet.debian.org/">Planet Debian</a></p>
-  </div><!-- end header -->
-   <div id="content">
+{% for item in Items %}
+  {% ifchanged item.new_date %}
+    <div class="daygroup">
+      <h2>{{ item.new_date }}</h2>
+  {% endifchanged %}
 
-    {% for item in Items %}
-     {% ifchanged item.new_date %}
-    <h1>{{ item.new_date }}</h1>
-     {% endifchanged %}
-
-    <div class="channel">
-     {% ifchanged item.channel_name %}
-      {% if item.channel_face %}
-     <a href="{{ item.channel_link }}">
-      <img class="face" src="heads/{{ item.channel_face }}"
-            width="{{ item.channel_facewidth }}" height="{{ item.channel_faceheight }}"
-            alt="hackergotchi for {% firstof item.channel_name item.channel_author_name item.channel_author %}" />
-     </a>
-      {% endif %}
-     <h2 class="planet-title">
-      <a href="{{ item.channel_link }}" title="{{ item.channel_title|safe }}">{{ item.channel_name|safe }}</a>
-       <script type="text/javascript">
-	  <!--
-		 document.write( "<a href=\"#\" id=\"{{ item.link }}_hide\" onClick=\"exclude( '{{ item.link }}' ); hideHosts(); return false;\"><img src=\"common/minus-8.png\" style=\"border: none;\" title=\"Hide Author\" alt=\"Hide Author\" height=\"8\" width=\"8\"><\/a> <a href=\"#\" id=\"{{ item.link }}_show\"  style=\"display:none;\" onClick=\"show( '{{ item.link }}' );  return false;\"><img src=\"common/plus-8.png\" style=\"border: none;\" title=\"Show Author\" alt=\"Show Author\" height=\"8\" width=\"8\"><\/a>" );
-	  -->
-       </script>
-      </h2>
-     {% endifchanged %}
-     <div id="{{ item.link }}" class="{{ item.link }}">
-      <div class="entry">
-       <h3 class="entry-title">
-        <a href="{{ item.link }}">{{ item.title|safe }}</a>
-       </h3>
-       <div class="content">
-        {{ item.content|safe }}
-       </div>
-       <p class="date">
-        <a href="{{ item.link }}">{{ item.date }}</a>
-        {% if item.author %}
-         by {{ item.author|safe }}
-        {% endif %}
-       </p>
-      </div>
-     </div>
-    </div>
-    {% endfor %}
-   </div>
-   <div id="sidebar">
-    {% if Config.search %}
-     <h1>{{ Config.searchtext }}</h1>
-     <form method="GET" action="https://planet-search.debian.org/cgi-bin/search.cgi">
-      <input type="text" name="terms" value="">
-     </form>
-    <hr />
+  {% ifchanged item.channel_name %}
+      <div class="channelgroup">
+    {% if item.channel_face %}
     {% endif %}
-    <p>
-     {{ Config.syndicationtext }}
-    </p>
-    <p>
-     <a href="rss10.xml"><img class="button" src="common/rss10.png" width="80" height="15" alt="[RSS 1.0 Feed]"></a>
-     <a href="rss20.xml"><img class="button" src="common/rss20.png" width="80" height="15" alt="[RSS 2.0 Feed]"></a>
-     <a href="atom.xml"><img class="button" src="common/atom.png" width="80" height="15" alt="[Atom Feed]"></a>
-     <a href="foafroll.xml"><img class="button" src="common/foaf.png" width="80" height="15" alt="[FOAF Subscriptions]"></a>
-     <a href="opml.xml"><img class="button" src="common/opml.png" width="80" height="15" alt="[OPML Subscriptions]"></a>
-     <a href="http://www.catb.org/hacker-emblem/"><img class="button" src="common/hacker.png" width="80" height="15" alt="[Hacker]"></a>
-     <a href="https://www.intertwingly.net/code/venus/"><img class="button" src="common/planet.png" width="80" height="15" alt="[Planet]"></a>
-    </p>
-   <p>
-    {{ Config.lastupdatetext }} {{ date|date:"d M Y H:i" }}<br>{{ Config.utctext }}<br>
-    {{ Config.contacttext }} <a href="mailto:{{ owner_email }}">{{ owner_name }}</a>
-   </p>
-   <h2>{{ Config.otherplanettext }}</h2>
-   <ul>
-    {% include "planets.html" %}
-   </ul>
-   <div id="unhide-all" style="display:none;">
-    <h2>{{ Config.hiddenfeedstext }}</h2>
-    <p>{{ Config.hiddenfeedstext2 }} <a href="#" onClick="excludeNone(); return false">{{ Config.showalltext }}</a></p>
-   </div>
-   <h2>{{ Config.subscriptionstext }}</h2>
-   <ul>
-    {% for channel in Channels %}
-    <li><a href="{{ channel.link }}" title="{{ channel.title|safe }}">{{ channel.name|safe }}</a> <a href="{{ channel.url }}">({{ Config.feedtext }})</a></li>
-    {% endfor %}
-   </ul>
-  </div>
- </body>
-</html>
+        <h3><a href="{{ item.channel_link }}" title="{{ item.channel_title|safe }}">{{ item.channel_name|safe }}</a></h3>
+  {% endifchanged %}
 
+        <div id="{{ item.link }}" class="entrygroup">
+          <h4><a href="{{ item.link }}">{{ item.title|safe }}</a></h4>
+          <div class="entry">
+            <div class="content">
+              {{ item.content|safe }}
+            </div>
+            <p class="date">
+              <a href="{{ item.link }}">{{ item.date }}</a>
+  {% if item.author %}
+              by {{ item.author|safe }}
+  {% endif %}
+            </p>
+          </div>
+        </div>
+
+  {% ifchanged item.channel_name %}
+      </div>
+  {% endifchanged %}
+
+  {% ifchanged item.new_date %}
+    </div>
+  {% endifchanged %}
+
+{% endfor %}
+
+
+    <div class="sidebar">
+      <div align="center">
+        <img src="static/logo.png" alt="Planet GNU logo">
+        <p>
+          <a href="http://www.fsf.org/associate/support_freedom/join_fsf?referrer=2442"><img src="static/thin-image.png" alt="Support freedom" title="Help protect your freedom, join the Free Software Foundation"/></a>
+        </p>
+      </div>
+      <p>
+      <strong>Last updated</strong> (hourly):<br>{{ date|date:"d M Y H:i" }}<br><em>All times are UTC.</em><br />
+        <br />
+        The mailing list for announcements of official releases for all GNU packages is <a href="mailto:info-gnu@gnu.org">info-gnu@gnu.org</a>.<br />
+        Maintainers, please also send announcements there.<br />
+        <br />
+        Please write to <a href="mailto:planet@gnu.org">planet@gnu.org</a> for blog aggregation requests or suggestions.
+      </p>
+      <p>
+        Admin and hosting by <a href="https://www.beuc.net/">Beuc</a>.<br />
+        Configuration source available: <a href="config/">planet-config</a> <a href="infra/">planet-infra</a>.<br />
+      </p>
+      <p>
+        <ul>
+          <li><a href="rss20.xml"><img src="static/rss2.png" width="94" height="15" alt="RSS 2.0 Feed"></a>&nbsp;<a href="rss10.xml"><img src="static/rss1.png" width="94" height="15" alt="RSS 1.0 Feed"></a></li>
+          <li><a href="foafroll.xml"><img src="static/foaf.png" width="94" height="15" alt="FOAF Subscriptions"></a>&nbsp;<a href="opml.xml"><img src="static/opml.png" width="94" height="15" alt="OPML Subscriptions"></a></li>
+          <li><a href="atom.xml"><img src="static/atom.png" width="80" height="15" alt="Atom Feed"></a>&nbsp;<a href="https://www.intertwingly.net/code/venus/"><img src="static/planet.png" width="80" height="15" alt="Planet"></a></li>
+        </ul>
+      </p>
+
+
+{% comment %}can't get it to work with %regroup, proceeding manually; removing "GNUplanet RSS Feeds" for now{% endcomment %}
+
+      <h2>GNU Hackers</h2>
+      <ul>
+{% for channel in Channels %}
+  {% if channel.category == "GNU Hackers" %}
+        <li>
+    {% if not channel.message %}
+          <a href="{{ channel.url }}" title="subscribe"><img src="static/feed-icon-10x10.png" alt="(feed)"></a>
+          <a href="{% firstof channel.homepage channel.link %}" title="{{ channel.title|safe }}">{{ channel.name|safe }}</a>
+    {% else %}
+          <a {% if channel.url %}href="{{channel.url}}"{% endif %} title="subscribe"><img src="static/feed-icon-10x10.png" alt="(feed)"></a>
+          <a class="message" {% if channel.homepage or channel.link %}href="{% firstof channel.homepage channel.link %}"{% endif %} title="{{ channel.message }}">{{ channel.name|safe }}</a>
+    {% endif %}
+        </li>
+  {% endif %}
+{% endfor %}
+      </ul>
+      </h2>
+
+      <h2>Other subscriptions</h2>
+      <ul>
+{% for channel in Channels %}
+  {% if channel.category == "Other subscriptions" %}
+        <li>
+    {% if not channel.message %}
+          <a href="{{ channel.url }}" title="subscribe"><img src="static/feed-icon-10x10.png" alt="(feed)"></a>
+          <a href="{% firstof channel.homepage channel.link %}" title="{{ channel.title|safe }}">{{ channel.name|safe }}</a>
+    {% else %}
+          <a {% if channel.url %}href="{{channel.url}}"{% endif %} title="subscribe"><img src="static/feed-icon-10x10.png" alt="(feed)"></a>
+          <a class="message" {% if channel.homepage or channel.link %}href="{% firstof channel.homepage channel.link %}"{% endif %} title="{{ channel.message }}">{{ channel.name|safe }}</a>
+    {% endif %}
+        </li>
+  {% endif %}
+{% endfor %}
+      </ul>
+      </h2>
+
+      <h2>Subscriptions from Savannah</h2>
+      <ul>
+{% for channel in Channels %}
+  {% if channel.category == "Subscriptions from Savannah" %}
+        <li>
+    {% if not channel.message %}
+          <a href="{{ channel.url }}" title="subscribe"><img src="static/feed-icon-10x10.png" alt="(feed)"></a>
+          <a href="{% firstof channel.homepage channel.link %}" title="{{ channel.title|safe }}">{{ channel.name|safe }}</a>
+    {% else %}
+          <a {% if channel.url %}href="{{channel.url}}"{% endif %} title="subscribe"><img src="static/feed-icon-10x10.png" alt="(feed)"></a>
+          <a class="message" {% if channel.homepage or channel.link %}href="{% firstof channel.homepage channel.link %}"{% endif %} title="{{ channel.message }}">{{ channel.name|safe }}</a>
+    {% endif %}
+        </li>
+  {% endif %}
+{% endfor %}
+      </ul>
+      </h2>
+
+    </div>
+  </body>
+</html>
