@@ -4,6 +4,7 @@ BASE=/srv/planet.debian.org
 cd $BASE/git/config/config/
 
 curl -sS http://savannah.gnu.org/cooperation/groups.tsv -o groups.tsv
+rm -f config.ini
 (cat config.ini.tmpl;
  grep -a ^1 groups.tsv | sort -t'	' -k 3 | while read a b c d group fullname; do
    echo "[http://savannah.gnu.org/news/atom.php?group=$group]"
@@ -12,4 +13,5 @@ curl -sS http://savannah.gnu.org/cooperation/groups.tsv -o groups.tsv
    echo "category = Subscriptions from Savannah"
    echo
  done) > config.ini
+chmod 444 config.ini
 true
