@@ -76,7 +76,9 @@
       </p>
       <p>
         Admin and hosting by <a href="https://www.beuc.net/">Beuc</a>.<br />
-        Configuration source available: <a href="config/">planet-config</a> <a href="infra/">planet-infra</a>.<br />
+        Configuration source available:<br />
+        <a href="config/">planet-config</a> (<a href="https://git.savannah.nongnu.org/cgit/gnues/planet-config.git/">git@sv</a>)<nr />
+        <a href="infra/">planet-infra</a> (<a href="https://git.savannah.nongnu.org/cgit/gnues/planet-infra.git/">git@sv</a>)<br />
       </p>
       <p>
         <ul>
