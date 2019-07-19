@@ -1,10 +1,10 @@
-planet-venus_0~git9de2109-4_all.deb from Debian Sid
+planet-venus_0~git9de2109-4.2_all.deb from Debian Sid
+  118518429fa94d19fc61135629a27b9fddc6327473fc2f45859aeee055fea27d
 dependencies:
   apt-get install -f
   apt install python-django
   apt install bzip2 curl  # for 'savelog' and '17gnuprojects'
-Patch from https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=824347
-Patch from https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=845987 (stretch)
+  python-httplib2 from stretch doesn't handle SSL SNI, update to buster/0.11.3-2 or later
 Patch from https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=893157 (stretch)
 Base templates + 'remove-trackers-and-ads.plugin' filter from https://salsa.debian.org/planet-team/debian
 
