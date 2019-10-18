@@ -72,22 +72,29 @@
         The mailing list for announcements of official releases for all GNU packages is <a href="mailto:info-gnu@gnu.org">info-gnu@gnu.org</a>.<br />
         Maintainers, please also send announcements there.<br />
         <br />
-        Please write to <a href="mailto:planet@gnu.org">planet@gnu.org</a> for blog aggregation requests or suggestions.
+        Please write to <a href="mailto:planet@gnu.org">planet@gnu.org</a> for feed aggregation requests or suggestions.
       </p>
+
+      <ul>
+        <li><a href="rss20.xml"><img src="static/rss2.png" width="94" height="15" alt="RSS 2.0 Feed"></a>&nbsp;<a href="rss10.xml"><img src="static/rss1.png" width="94" height="15" alt="RSS 1.0 Feed"></a></li>
+        <li><a href="foafroll.xml"><img src="static/foaf.png" width="94" height="15" alt="FOAF Subscriptions"></a>&nbsp;<a href="opml.xml"><img src="static/opml.png" width="94" height="15" alt="OPML Subscriptions"></a></li>
+        <li><a href="atom.xml"><img src="static/atom.png" width="80" height="15" alt="Atom Feed"></a>&nbsp;<a href="https://www.intertwingly.net/code/venus/"><img src="static/planet.png" width="80" height="15" alt="Planet"></a></li>
+      </ul>
+
       <p>
         Admin and hosting by <a href="https://www.beuc.net/">Beuc</a>.<br />
         Configuration source available:<br />
         <a href="config/">planet-config</a> (<a href="https://git.savannah.nongnu.org/cgit/gnues/planet-config.git/">git@sv</a>)<nr />
         <a href="infra/">planet-infra</a> (<a href="https://git.savannah.nongnu.org/cgit/gnues/planet-infra.git/">git@sv</a>)<br />
       </p>
-      <p>
-        <ul>
-          <li><a href="rss20.xml"><img src="static/rss2.png" width="94" height="15" alt="RSS 2.0 Feed"></a>&nbsp;<a href="rss10.xml"><img src="static/rss1.png" width="94" height="15" alt="RSS 1.0 Feed"></a></li>
-          <li><a href="foafroll.xml"><img src="static/foaf.png" width="94" height="15" alt="FOAF Subscriptions"></a>&nbsp;<a href="opml.xml"><img src="static/opml.png" width="94" height="15" alt="OPML Subscriptions"></a></li>
-          <li><a href="atom.xml"><img src="static/atom.png" width="80" height="15" alt="Atom Feed"></a>&nbsp;<a href="https://www.intertwingly.net/code/venus/"><img src="static/planet.png" width="80" height="15" alt="Planet"></a></li>
-        </ul>
-      </p>
 
+      <p>
+	This is
+	a <a href="https://en.wikipedia.org/wiki/Planet_(software)">Planet</a>
+	a.k.a. a news aggregator.  We review and add feeds (listed
+	below), not individual articles.  Savannah feeds are
+	automatically added hourly.
+      </p>
 
 {% comment %}can't get it to work with %regroup, proceeding manually; removing "GNUplanet RSS Feeds" for now{% endcomment %}
 
