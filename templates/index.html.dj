@@ -69,10 +69,12 @@
       <p>
       <strong>Last updated</strong> (hourly):<br>{{ date|date:"d M Y H:i" }}<br><em>All times are UTC.</em><br />
         <br />
-        The mailing list for announcements of official releases for all GNU packages is <a href="mailto:info-gnu@gnu.org">info-gnu@gnu.org</a>.<br />
+        The mailing list for announcements of official releases for all GNU packages is <a href="https://lists.gnu.org/mailman/listinfo/info-gnu">info-gnu@gnu.org</a>.<br />
         Maintainers, please also send announcements there.<br />
         <br />
-        Please write to <a href="mailto:planet@gnu.org">planet@gnu.org</a> for feed aggregation requests or suggestions.
+        Please write to <a href="mailto:planet@gnu.org">planet@gnu.org</a> for feed aggregation requests or suggestions.<br />
+	<br />
+	<a href="https://www.gnu.org/philosophy/kind-communication.html">GNU Kind Communications Guidelines</a>
       </p>
 
       <ul>
@@ -92,7 +94,7 @@
 	This is
 	a <a href="https://en.wikipedia.org/wiki/Planet_(software)">Planet</a>
 	a.k.a. a news aggregator.  We review and add feeds (listed
-	below), not individual articles.  Savannah feeds are
+	below), not individual articles.  Savannah GNU feeds are
 	automatically added hourly.
       </p>
 
