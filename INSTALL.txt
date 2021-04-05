@@ -25,8 +25,8 @@ mkdir git/
 cd git/
 #git clone https://salsa.debian.org/planet-team/config config
 #git clone https://salsa.debian.org/planet-team/debian debian
-git clone https://gitlab.com/gnuchapters/planet-config config
-git clone https://gitlab.com/gnuchapters/planet-infra debian
+git clone https://git.savannah.gnu.org/git/gnues/planet-config.git
+git clone https://git.savannah.gnu.org/git/gnues/planet-infra.git
 ln -s git/config
 mkdir config/languages/
 mkdir -p code/venus/
